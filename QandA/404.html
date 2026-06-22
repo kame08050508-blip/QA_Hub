@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QandA Hub</title>
+  </head>
+  <body>
+    <script>
+      const routeNames = new Set(["questions", "ask", "login", "register", "mypage", "dm", "shop", "settings", "admin", "users", "static"]);
+      const parts = location.pathname.split("/").filter(Boolean);
+      const hasProjectBase = location.hostname.endsWith("github.io") && parts[0] && !routeNames.has(parts[0]);
+      const base = hasProjectBase ? `/${parts[0]}/` : "/";
+      const routeParts = hasProjectBase ? parts.slice(1) : parts;
+      const route = `/${routeParts.join("/")}`;
+      const files = {
+        "/": "static/index.html",
+        "/questions": "static/questions.html",
+        "/ask": "static/ask.html",
+        "/login": "static/login.html",
+        "/register": "static/register.html",
+        "/mypage": "static/mypage.html",
+        "/dm": "static/dm.html",
+        "/shop": "static/shop.html",
+        "/settings": "static/settings.html",
+        "/admin": "static/admin.html",
+      };
+      let file = files[route] || "static/index.html";
+      const params = new URLSearchParams(location.search);
+      if (route.startsWith("/questions/")) {
+        file = "static/question-detail.html";
+        params.set("id", routeParts[1] || "1");
+      }
+      if (route.startsWith("/users/")) {
+        file = "static/profile.html";
+        params.set("id", routeParts[1] || "1");
+      }
+      if (route.startsWith("/dm/")) {
+        file = "static/dm.html";
+        params.set("id", routeParts[1] || "");
+      }
+      const query = params.toString();
+      location.replace(`${base}${file}${query ? `?${query}` : ""}${location.hash}`);
+    </script>
+    <p>Opening QandA Hub...</p>
+  </body>
+</html>
